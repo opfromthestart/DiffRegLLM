@@ -1,0 +1,38 @@
+# Python
+__pycache__/
+*.pyc
+*.pyo
+*.egg-info/
+dist/
+build/
+*.egg
+
+# Virtual environment
+bin/
+include/
+lib/
+lib64/
+share/
+pyvenv.cfg
+
+# Development
+.pytest_cache/
+.coverage
+htmlcov/
+.python-version
+
+# Checkpoints
+checkpoints/
+
+# WandB
+wandb/
+
+# IDE
+.idea/
+.vscode/
+*.swp
+*.swo
+
+# OS
+.DS_Store
+Thumbs.db
