@@ -29,6 +29,7 @@ class DiffusionLLM(nn.Module):
 
         if expand_token_id is not None and expand_token_id >= self.config.vocab_size:
             self.base_model.resize_token_embeddings(expand_token_id + 1)
+            self.config.vocab_size = expand_token_id + 1
 
         self._model_device = None
 
@@ -133,6 +134,7 @@ class DiffusionLLM(nn.Module):
         expand_token_id = instance._expand_token_id
         if expand_token_id is not None and expand_token_id >= instance.config.vocab_size:
             instance.base_model.resize_token_embeddings(expand_token_id + 1)
+            instance.config.vocab_size = expand_token_id + 1
         instance._model_device = None
         return instance
 

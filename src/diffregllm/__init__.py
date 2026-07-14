@@ -20,3 +20,8 @@ try:
     from .inference import DiffusionInferenceEngine
 except ImportError:
     DiffusionInferenceEngine = None
+
+try:
+    from .sft_trainer import train_sft
+except ImportError:
+    train_sft = None
