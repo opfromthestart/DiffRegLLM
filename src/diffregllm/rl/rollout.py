@@ -1,13 +1,22 @@
-import re
-
-
-def run_rollout(env, model, tokenizer, inference_engine, max_steps=500):
+def run_rollout(env, inference_engine, max_steps=500):
     obs = env.reset()
     initial_prompt = obs
     response = ""
     trace = []
 
     for step_num in range(max_steps):
+        if env.queries_used >= env.max_queries:
+            action = "submit timeout"
+            obs, reward, done = env.step(action)
+            response += f"\n{action}"
+            trace.append({
+                "step": step_num,
+                "action": action,
+                "response": action,
+                "observation": obs,
+            })
+            break
+
         prompt = f"{obs}\n\nCurrent state:\n{env.render()}\n\nResponse so far: {response}\n\nWhat next?"
 
         gen_result = inference_engine.generate(prompt)

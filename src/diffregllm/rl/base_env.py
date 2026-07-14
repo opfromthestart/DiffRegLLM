@@ -1,10 +1,7 @@
 from abc import ABC, abstractmethod
-from collections import namedtuple
 
 
 class GridEnv(ABC):
-    Result = namedtuple("Result", ["observation", "reward", "done"])
-
     def __init__(self, grid_size: int = 10, query_cost: int = 1, max_queries: int = 100):
         self.grid_size = grid_size
         self.query_cost = query_cost
