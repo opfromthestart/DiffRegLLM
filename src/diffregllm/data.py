@@ -1,8 +1,6 @@
-import random
 import torch
 from torch.utils.data import Dataset
 from transformers import PreTrainedTokenizer
-from typing import Optional
 from .config import SFTConfig
 
 
@@ -17,7 +15,7 @@ class DiffusionSFTDataset(Dataset):
         self.tokenizer = tokenizer
         self.config = config
         self.vocab_size = len(tokenizer)
-        random.seed(config.seed)
+        self.rng = __import__("random").Random(config.seed)
 
     def __len__(self):
         return len(self.dataset)
@@ -34,14 +32,14 @@ class DiffusionSFTDataset(Dataset):
         if L < 2:
             raise ValueError(f"Response too short (len={L}), need at least 2 tokens")
 
-        k = random.randint(1, L - 1)
-        r = random.uniform(self.config.corruption_min, self.config.corruption_max)
+        k = self.rng.randint(1, L - 1)
+        r = self.rng.uniform(self.config.corruption_min, self.config.corruption_max)
         num_corrupt = max(1, int(r * k))
 
-        corrupt_indices = sorted(random.sample(range(k), min(num_corrupt, k)))
+        corrupt_indices = sorted(self.rng.sample(range(k), min(num_corrupt, k)))
         corrupted = response_ids[:k].copy()
         for pos in corrupt_indices:
-            corrupted[pos] = random.randint(0, self.vocab_size - 1)
+            corrupted[pos] = self.rng.randint(0, self.vocab_size - 1)
 
         input_ids = prompt_ids + corrupted + [self.tokenizer.expand_token_id]
 

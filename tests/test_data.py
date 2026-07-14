@@ -105,6 +105,5 @@ def test_corruption_changes_some_response_tokens(tokenizer, sample_dataset, sft_
     input_response = item["input_ids"][prompt_len:prompt_len + k]
     clean_response = response[:k]
     mismatches = sum(1 for a, b in zip(input_response, clean_response) if a != b)
-    if sft_config.corruption_max > 0.5:
-        assert mismatches >= 0
+    assert mismatches > 0, f"Expected corruption to change tokens, found {mismatches} mismatches"
     assert item["prefix_len"] <= len(response)
