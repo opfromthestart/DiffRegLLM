@@ -19,7 +19,7 @@ def test_forward_logits_shape(model, device):
     batch_size, seq_len = 2, 10
     input_ids = torch.randint(0, 1000, (batch_size, seq_len), device=device)
     out = model(input_ids)
-    assert out["logits"].shape == (batch_size, seq_len, model.config.vocab_size)
+    assert out["logits"].shape == (batch_size, seq_len, model.base_model.config.vocab_size)
 
 
 def test_forward_with_labels_returns_loss(model, device):
@@ -76,4 +76,4 @@ def test_forward_with_long_sequence(model, device):
     torch.manual_seed(42)
     input_ids = torch.randint(0, 1000, (1, 512), device=device)
     out = model(input_ids)
-    assert out["logits"].shape == (1, 512, model.config.vocab_size)
+    assert out["logits"].shape == (1, 512, model.base_model.config.vocab_size)
